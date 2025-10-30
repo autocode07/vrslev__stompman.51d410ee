@@ -178,7 +178,6 @@ class FrameParser:
                 if self._current_line or self._lines:
                     if self._previous_byte == CARRIAGE:
                         self._current_line.pop()
-                    self._headers_processed = not self._current_line  # extra empty line after headers
 
                     if not self._lines and bytes(self._current_line) not in COMMANDS_TO_FRAMES:
                         self._reset()
@@ -189,6 +188,6 @@ class FrameParser:
                     yield HeartbeatFrame()
 
             else:
-                self._current_line += byte
+                pass
 
             self._previous_byte = byte
