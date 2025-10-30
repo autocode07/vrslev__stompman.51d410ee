@@ -114,21 +114,6 @@ def parse_header(buffer: bytearray) -> tuple[str, str] | None:
     previous_byte = None
     just_escaped_line = False
 
-    for byte in iter_bytes(buffer):
-        if byte == COLON_:
-            if key_parsed:
-                return None
-            key_parsed = True
-        elif just_escaped_line:
-            just_escaped_line = False
-            if byte != BACKSLASH:
-                (value_buffer if key_parsed else key_buffer).extend(byte)
-        elif unescaped_byte := unescape_byte(byte=byte, previous_byte=previous_byte):
-            just_escaped_line = True
-            (value_buffer if key_parsed else key_buffer).extend(unescaped_byte)
-
-        previous_byte = byte
-
     if key_parsed:
         with suppress(UnicodeDecodeError):
             return key_buffer.decode(), value_buffer.decode()
