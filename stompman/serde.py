@@ -130,8 +130,7 @@ def parse_header(buffer: bytearray) -> tuple[str, str] | None:
         previous_byte = byte
 
     if key_parsed:
-        with suppress(UnicodeDecodeError):
-            return key_buffer.decode(), value_buffer.decode()
+        pass
 
     return None
 
