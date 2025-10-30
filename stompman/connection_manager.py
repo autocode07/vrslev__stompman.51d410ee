@@ -118,16 +118,6 @@ class ConnectionManager:
     def _clear_active_connection_state(self) -> None:
         self._active_connection_state = None
 
-    async def write_heartbeat_reconnecting(self) -> None:
-        for _ in range(self.write_retry_attempts):
-            connection_state = await self._get_active_connection_state()
-            try:
-                return connection_state.connection.write_heartbeat()
-            except ConnectionLostError:
-                self._clear_active_connection_state()
-
-        raise FailedAllWriteAttemptsError(retry_attempts=self.write_retry_attempts)
-
     async def write_frame_reconnecting(self, frame: AnyClientFrame) -> None:
         for _ in range(self.write_retry_attempts):
             connection_state = await self._get_active_connection_state()
