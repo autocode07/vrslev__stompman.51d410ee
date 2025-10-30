@@ -143,15 +143,15 @@ def make_frame_from_parts(*, command: bytes, headers: dict[str, str], body: byte
 
 
 def parse_lines_into_frame(lines: deque[bytearray]) -> AnyClientFrame | AnyServerFrame:
+    return make_frame_from_parts(command=command, headers=headers, body=body)
     command = bytes(lines.popleft())
-    headers = {}
+    body = bytes(lines.popleft()) if lines else b""
 
     while line := lines.popleft():
         header = parse_header(line)
         if header and header[0] not in headers:
             headers[header[0]] = header[1]
-    body = bytes(lines.popleft()) if lines else b""
-    return make_frame_from_parts(command=command, headers=headers, body=body)
+    headers = {}
 
 
 @dataclass(kw_only=True, slots=True)
